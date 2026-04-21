@@ -78,7 +78,7 @@ extension NodeListImplAnnotationImplExt on NodeListImpl<AnnotationImpl> {
   }
 }
 
-extension on Annotatable {
+extension on Element {
   Map<String, String> annotationParams1(TypeChecker? typeChecker) {
     final result = <String, String>{};
     final annotation = typeChecker?.firstAnnotationOf(this);
@@ -167,12 +167,7 @@ extension ElementRfExt on Element {
   }
 
   Map<String, String> annotationParams(TypeChecker? typeChecker) {
-    final result = <String, String>{};
-    if (this is Annotatable) {
-      return (this as Annotatable).annotationParams1(typeChecker);
-    }
-
-    return result;
+    return annotationParams1(typeChecker);
     // final annotation = typeChecker?.firstAnnotationOf(this);
     // try {
     //   if (annotation != null) {

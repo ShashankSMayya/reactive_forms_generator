@@ -275,8 +275,8 @@ class ElementDisplayStringBuilder2 extends ElementDisplayStringBuilder {
     _writeTypeParameters(element.typeParameters);
     _write(' = ');
 
-    var aliasedElement = element.aliasedElement;
-    if (aliasedElement != null) {
+    var aliasedElement = element.aliasedType.element;
+    if (aliasedElement is ElementImpl) {
       aliasedElement.appendTo(this);
     } else {
       _writeType(element.aliasedType);
