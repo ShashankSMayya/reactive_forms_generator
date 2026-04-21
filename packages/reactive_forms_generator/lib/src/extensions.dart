@@ -176,9 +176,8 @@ extension ParameterElementExt on FormalParameterElement {
 
     final typeParameter = typeArguments.first;
 
-    return (typeParameter.element is ClassElement ||
-            typeParameter.element is EnumElement ||
-            typeParameter.element is TypeDefiningElement) &&
+    return (typeParameter.element is InterfaceElement ||
+            typeParameter.element is TypeAliasElement) &&
         !typeParameter.element!.hasRfGroupAnnotation;
   }
 
